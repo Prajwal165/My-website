@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wedding Planner</title>
+  <link rel="icon" type="image/png" href="./images/marriage logo.jpg">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor:pointer;
+    }
+
+    body {
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      color: #222;
+    }
+
+    .heading {
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+    }
+
+    .logo img {
+      height: 60px;
+      width: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .navigations ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .navigations a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background .18s, transform .12s;
+      display: inline-block;
+    }
+
+    .navigations a:hover {
+      background: rgba(0,0,0,0.05);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .container {
+      background-image: url("./images/bhaiyaram.jpg.jpeg");
+      background-repeat:no-repeat;
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 90px 20px 40px;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 56px;
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .ice {
+      color: white;
+      background-color: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    .center-text {
+      text-align: center;
+      font-size: 25px;
+      padding: 0 20px;
+    }
+
+    .dik {
+      font-family:"Times New Roman";
+      font-weight: bold;
+      color: #fc5c65;
+      font-size: 25px;
+    }
+
+    .center-text span {
+      text-align: center;
+     
+      font-size: 18px;
+      display: block;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .btn-1{
+       width: 95px;
+    height: 45px;
+    color: rgb(255, 255, 255);
+    background-color:#fc5c65;
+    font-size: 9px;
+    position: absolute;
+        top: 19px;
+    right: 50px;
+    border:2px solid white;
+    border-radius: 10px;
+   
+}
+.btn-1:hover{
+  color:rgb(255, 255, 255);
+  background-color: palevioletred;
+  cursor:grabbing;
+ 
+}
+
+    /* ===== Responsive Styles ===== */
+    @media (max-width: 900px) {
+      .navigations ul {
+        gap: 18px;
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .navigations {
+        position: absolute;
+        top: 75px;
+        right: 0;
+        width: 100%;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        display: none;
+      }
+
+      .navigations ul {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 0;
+      }
+
+      .navigations.active {
+        display: block;
+      }
+
+      .navigations a {
+        color: #111;
+        font-size: 18px;
+      }
+    
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        font-size: 38px;
+      }
+      .ice {
+        font-size: 16px;
+      }
+      .dik {
+        font-size: 22px;
+      }
+      .center-text span {
+        font-size: 16px;
+      }
+    }
+    .section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 10%;
+      gap: 40px;
+    }
+
+    /* Image Slider */
+    .slider {
+      position: relative;
+      width: 450px;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      animation: slide 15s infinite;
+    }
+
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      33% { transform: translateX(-100%); }
+      66% { transform: translateX(-200%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Text section */
+    .content {
+      max-width: 600px;
+    }
+
+    .content h2 {
+      font-family: 'Times New Roman', cursive;
+      font-size: 29px;
+      font-weight: 600;
+      color: #ff5e5e;
+      margin-bottom: 20px;
+      margin-top:16px;
+    }
+
+    
+
+    .content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .call {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .call a {
+      text-decoration: none;
+      color: #ff4a4a;
+      font-weight: 600;
+    }
+
+    /* Responsive for mobile */
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .slider {
+        width: 90%;
+        height: 250px;
+      }
+
+      .slides img {
+        height: 250px;
+      }
+
+      .content h2 {
+        font-size: 1.9rem;
+      }
+
+      .content p {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="heading">
+    <div class="nav-wrapper">
+      <div class="logo">
+        <img src="./images/marriage logo.jpg" alt="Wedding logo">
+      </div>
+
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+      <nav class="navigations" id="navMenu">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Event</a></li>
+          <li><a href="#">Boutique</a></li>
+          <li><a href="#">Wedding</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Services</a></li>
+        </ul>
+      </nav>
+    </div>
+    <button class="btn-1">Click Me !!!</button>
+  </header>
+
+  <main class="container">
+    <h1>Welcome To Wedding Planner</h1>
+    <p class="ice">
+      Bhaiyaram and Lalli are stepping into a beautiful new chapter of their lives, bound by love, trust, and togetherness. Their journey, filled with laughter, understanding, and endless affection, has led them to this special day where two souls become one. As they tie the knot, let us join in celebrating their union and wishing them a lifetime of happiness, harmony, and everlasting love.
+    </p>
+  </main>
+
+  <div class="center-text">
+    <h2 class="dik">“A Match Made in Heaven”</h2>
+    <span>"Two hearts destined to unite, their journey of love has been a beautiful story of laughter, trust, and togetherness. BhaiyaRam and Lalli’s bond is truly a match made in heaven, bringing joy not only to each other but to everyone around them. As they step into this new chapter of life, their love shines as a guiding light for all to celebrate."</span>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navMenu");
+      nav.classList.toggle("active");
+    }
+  </script>
+
+ <section class="section">
+    <div class="slider">
+      <div class="slides">
+        <img src="#"alt="Wedding Decor 1">
+        <img src="#" alt="Wedding Decor 2">
+        <img src="# alt="Wedding Decor 3">
+      </div>
+    </div>
+
+    <div class="content">
+      <h2>Bhaiya Ram and Lalli</h2>
+      
+      <p>
+        Bhaiya Ram and Lalli’s wedding celebrates love, laughter, and lifelong togetherness.
+        Set in the serene beauty of the hills, their union brings a perfect blend of tradition and joy.
+        Every decoration, every smile, and every moment tells a story of two souls destined to be one.
+      </p>
+      <p>
+        With a touch of elegance and family warmth, this celebration truly feels magical — 
+        where two hearts meet and families become one big happy home.
+      </p>
+      <p class="call">Call Now: <a href="tel:+91 8626974796">+91 8626974796</a></p>
+    </div>
+  </section>
+</body>
+</html>
